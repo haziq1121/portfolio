@@ -456,7 +456,8 @@
       max-width: 26rem;
       font-size: 1.0625rem;
       line-height: 1.6;
-      color: var(--muted);
+      color: var(--foreground);
+      text-shadow: 0 2px 12px rgba(8, 8, 10, 0.9);
       opacity: 0;
       transform: translateY(16px);
       transition: opacity 520ms var(--ease-out-expo), transform 520ms var(--ease-out-expo);
@@ -468,7 +469,11 @@
     }
 
     @media (min-width: 640px) {
-      .hero-desc { text-align: right; }
+      .hero-desc {
+        text-align: right;
+        color: var(--muted);
+        text-shadow: none;
+      }
     }
 
     .hero-portrait-wrap {
@@ -477,13 +482,16 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
-      height: 86vh;
+      height: 62vh;
       width: 80vw;
       pointer-events: none;
     }
 
     @media (min-width: 640px) {
-      .hero-portrait-wrap { width: 48vw; }
+      .hero-portrait-wrap {
+        height: 86vh;
+        width: 48vw;
+      }
     }
     @media (min-width: 1024px) {
       .hero-portrait-wrap { width: 36vw; }
