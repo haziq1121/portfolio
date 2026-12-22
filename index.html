@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="en" class="lenis">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcus Vane — Founder · Investor · Operator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --font-display: "Anton", sans-serif;
+      --font-sans: "Onest", sans-serif;
+
+      --background: #08080a;
+      --foreground: #f3f1ea;
+      --surface: #111114;
+      --surface-2: #17171b;
+      --muted: #807f78;
+      --line: rgba(243, 241, 234, 0.1);
+      --line-strong: rgba(243, 241, 234, 0.22);
+      --accent: #ff3b1d;
+      --accent-2: #ff6a3d;
+
+      --gutter: 2.5rem;
+      --section: 9rem;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+      --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Reset */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background: var(--background);
+    }
+    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
+    @media (max-width: 640px) {
+      html { font-size: 4.444444vw; }
+      :root { --gutter: 16px; }
+    }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--background);
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    a, button {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    main {
+      position: relative;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Reusable Eyebrow */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    .eyebrow-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Text reveal primitives */
+    .reveal-line-wrap {
+      display: block;
+      overflow: hidden;
+    }
+
+    .reveal-line-inner {
+      display: block;
+      transform: translateY(110%);
+      opacity: 0;
+      transition: transform 850ms var(--ease-out-expo), opacity 850ms var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+
+    .in-view .reveal-line-inner,
+    .reveal-line-inner.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 560ms var(--ease-out-expo), transform 560ms var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+
+    .fade-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 1) Preloader */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      padding: var(--gutter);
+      transition: transform 650ms var(--ease-wipe);
+      will-change: transform;
+    }
+
+    .preloader-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -10;
+      background: var(--background);
+    }
+
+    @media (min-width: 640px) {
+      .preloader {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+    }
+
+    .preloader-brand {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+      transition: opacity 300ms ease-out;
+    }
+
+    .preloader-counter {
+      font-family: var(--font-display);
+      font-size: 7.5rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--foreground);
+      transition: opacity 300ms ease-out;
+    }
+
+    .preloader-counter .pct {
+      color: var(--accent);
+    }
+
+    .preloader.is-fading .preloader-brand,
+    .preloader.is-fading .preloader-counter {
+      opacity: 0;
+    }
+
+    .preloader.is-wiped {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* 2) SiteNav */
+    .site-header {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .site-nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem var(--gutter);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-monogram {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      border: 1px solid var(--line-strong);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+      background: rgba(8, 8, 10, 0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-brand-name {
+      display: none;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .nav-brand-name { display: block; }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      transition: color 260ms ease-out;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: -0.25rem;
+      left: 0;
+      height: 1px;
+      width: 0;
+      background: var(--accent);
+      transition: width 320ms var(--ease-out-expo);
+    }
+
+    .nav-link:hover {
+      color: var(--foreground);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile Burger */
+    .nav-burger {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      z-index: 60;
+    }
+
+    @media (min-width: 768px) {
+      .nav-burger { display: none; }
+    }
+
+    .burger-bar {
+      display: block;
+      width: 1.5rem;
+      height: 0.125rem;
+      background: var(--foreground);
+      transition: transform 300ms var(--ease-out-expo), opacity 220ms ease-out;
+    }
+
+    .nav-burger[aria-expanded="true"] .burger-bar:nth-child(1) {
+      transform: translateY(0.5rem) rotate(45deg);
+    }
+    .nav-burger[aria-expanded="true"] .burger-bar:nth-child(2) {
+      opacity: 0;
+    }
+    .nav-burger[aria-expanded="true"] .burger-bar:nth-child(3) {
+      transform: translateY(-0.5rem) rotate(-45deg);
+    }
+
+    /* Mobile Menu Panel */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-inline: var(--gutter);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 450ms ease-out;
+    }
+
+    .mobile-menu.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .mobile-menu-item {
+      overflow: hidden;
+    }
+
+    .mobile-menu-link {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 3.25rem;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+      transform: translateY(48px);
+      opacity: 0;
+      transition: transform 420ms ease-out, opacity 420ms ease-out, color 220ms ease-out;
+    }
+
+    .mobile-menu.is-open .mobile-menu-link {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-menu-link:hover {
+      color: var(--accent);
+    }
+
+    /* 3) Hero */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100svh;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      padding: 7rem var(--gutter) 0;
+    }
+
+    @media (min-width: 640px) {
+      .hero-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding-top: 8rem;
+      }
+    }
+
+    .hero-roles {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+      font-size: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-roles { font-size: 3.25rem; }
+    }
+
+    .hero-role-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-role-inner {
+      display: block;
+      transform: translateY(110%);
+      opacity: 0;
+      transition: transform 760ms var(--ease-out-expo), opacity 760ms var(--ease-out-expo);
+    }
+
+    .hero-role-inner.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .hero-desc {
+      max-width: 26rem;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 520ms var(--ease-out-expo), transform 520ms var(--ease-out-expo);
+    }
+
+    .hero-desc.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 640px) {
+      .hero-desc { text-align: right; }
+    }
+
+    .hero-portrait-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      height: 86vh;
+      width: 80vw;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .hero-portrait-wrap { width: 48vw; }
+    }
+    @media (min-width: 1024px) {
+      .hero-portrait-wrap { width: 36vw; }
+    }
+
+    .hero-portrait-wrap .liquid-figure {
+      width: 100%;
+      height: 100%;
+      pointer-events: auto;
+    }
+
+    .hero-gradient-base {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 20;
+      height: 26vh;
+      background: linear-gradient(to bottom, transparent, var(--background));
+      pointer-events: none;
+    }
+
+    .hero-name {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 10;
+      transform: translateY(6%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.78;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      font-size: 13rem;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .hero-name { font-size: 28rem; }
+    }
+
+    .hero-name-line {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .hero-letter {
+      display: inline-block;
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform 900ms var(--ease-out-expo), opacity 900ms var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+
+    .hero-letter.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      left: var(--gutter);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      opacity: 0;
+      transition: opacity 600ms ease-out;
+    }
+
+    .hero-scroll-cue.is-visible {
+      opacity: 1;
+    }
+
+    .hero-scroll-rule {
+      width: 2.5rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* 4) Marquee */
+    .marquee-section {
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-block: 2rem;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      flex-wrap: nowrap;
+      align-items: center;
+      animation: marquee 22s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .marquee-word {
+      font-family: var(--font-display);
+      font-size: 3.25rem;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      margin-inline: 2rem;
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 9999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* 5) Story */
+    .story-section {
+      padding: var(--section) var(--gutter);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .story-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--gutter);
+      }
+      .story-left { grid-column: span 6 / span 6; }
+      .story-right {
+        grid-column: span 6 / span 6;
+        padding-top: 0.5rem;
+      }
+    }
+
+    .story-heading {
+      margin-top: 1.5rem;
+      max-width: 16ch;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      font-size: 3.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .story-heading { font-size: 5rem; }
+    }
+
+    .story-lead {
+      margin-top: 2rem;
+      max-width: 46ch;
+      font-size: 1.375rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .principles-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .principle-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 1.5rem;
+      border-top: 1px solid var(--line);
+      padding-block: 2rem;
+    }
+
+    .principle-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .principle-num {
+      font-family: var(--font-sans);
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .principle-title {
+      font-family: var(--font-sans);
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+    }
+
+    .principle-body {
+      margin-top: 0.75rem;
+      max-width: 44ch;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Section Header Row (Ventures, Impact, Voices) */
+    .section-header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-count-label {
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    /* 6) Ventures */
+    .ventures-section {
+      padding: var(--section) var(--gutter);
+    }
+
+    .ventures-heading {
+      margin-top: 1.5rem;
+      max-width: 14ch;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      font-size: 3.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .ventures-heading { font-size: 5rem; }
+    }
+
+    .ventures-grid {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      column-gap: var(--gutter);
+      row-gap: 4rem;
+    }
+
+    @media (min-width: 768px) {
+      .ventures-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .venture-card-wrap:nth-child(even) { margin-top: 6rem; }
+    }
+
+    .venture-card-wrap {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 620ms var(--ease-out-expo), transform 620ms var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+
+    .venture-card-wrap.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .venture-media {
+      aspect-ratio: 16 / 11;
+      width: 100%;
+      border-radius: 0.125rem;
+    }
+
+    .venture-meta-row {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .venture-name {
+      font-family: var(--font-sans);
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+      transition: color 340ms ease-out;
+    }
+
+    .venture-article:hover .venture-name {
+      color: var(--accent);
+    }
+
+    .venture-blurb {
+      margin-top: 0.5rem;
+      max-width: 42ch;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .venture-right {
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .venture-year {
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .venture-outcome {
+      margin-top: 0.5rem;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+
+    .venture-category {
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    /* 7) Impact */
+    .impact-section {
+      padding: var(--section) var(--gutter);
+    }
+
+    .impact-heading {
+      margin-top: 1.5rem;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      font-size: 3.25rem;
+    }
+
+    .impact-grid {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 640px) {
+      .impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .impact-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .impact-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-bottom: 1px solid var(--line);
+      padding-block: 2.5rem;
+    }
+
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .impact-cell:nth-child(2n) {
+        border-left: 1px solid var(--line);
+        padding-left: 2rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .impact-cell { padding-block: 3rem; }
+      .impact-cell:not(:nth-child(4n+1)) {
+        border-left: 1px solid var(--line);
+        padding-left: 2rem;
+      }
+    }
+
+    .impact-figure {
+      font-family: var(--font-display);
+      font-size: 7.5rem;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+      transition: color 340ms ease-out;
+    }
+
+    .impact-cell:hover .impact-figure {
+      color: var(--accent);
+    }
+
+    .impact-label {
+      max-width: 20ch;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    /* 8) Voices */
+    .voices-section {
+      padding: var(--section) var(--gutter);
+    }
+
+    .voices-heading {
+      margin-top: 1.5rem;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      font-size: 3.25rem;
+    }
+
+    .voices-grid {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--gutter);
+    }
+
+    @media (min-width: 1024px) {
+      .voices-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .voices-selectors { grid-column: span 5 / span 5; }
+      .voices-featured { grid-column: span 7 / span 7; }
+    }
+
+    .voice-btn {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      border-top: 1px solid var(--line);
+      padding-block: 1.75rem;
+      text-align: left;
+    }
+
+    .voice-item:last-child .voice-btn {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .voice-idx {
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      transition: color 240ms ease-out;
+    }
+
+    .voice-btn.is-active .voice-idx {
+      color: var(--accent);
+    }
+
+    .voice-meta {
+      flex: 1;
+    }
+
+    .voice-name {
+      font-family: var(--font-sans);
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      transition: color 240ms ease-out;
+    }
+
+    .voice-btn.is-active .voice-name {
+      color: var(--foreground);
+    }
+
+    .voice-role {
+      margin-top: 0.25rem;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .voice-rule {
+      height: 1px;
+      width: 0;
+      background: var(--accent);
+      align-self: center;
+      transition: width 340ms var(--ease-out-expo);
+    }
+
+    .voice-btn.is-active .voice-rule {
+      width: 2.5rem;
+    }
+
+    .voices-featured {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      .voices-featured {
+        grid-template-columns: 1fr auto;
+      }
+    }
+
+    .voice-quote-wrap {
+      order: 2;
+    }
+
+    @media (min-width: 640px) {
+      .voice-quote-wrap { order: 1; }
+    }
+
+    .voice-quote {
+      max-width: 30ch;
+      font-family: var(--font-sans);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+    }
+
+    .voice-word-wrap {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .voice-word {
+      display: inline-block;
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 520ms var(--ease-out-quart), opacity 520ms var(--ease-out-quart);
+      will-change: transform, opacity;
+    }
+
+    .voice-word.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .voice-footer {
+      margin-top: 2rem;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .voice-portrait-box {
+      order: 1;
+      width: 100%;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 640ms var(--ease-out-expo), transform 640ms var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+
+    .voice-portrait-box.in-view {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (min-width: 640px) {
+      .voice-portrait-box {
+        order: 2;
+        width: 16rem;
+      }
+    }
+
+    .voice-portrait-media {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      border-radius: 0.125rem;
+    }
+
+    /* 9) ContactFooter */
+    .contact-footer {
+      padding-top: var(--section);
+      padding-inline: var(--gutter);
+    }
+
+    .contact-heading {
+      margin-top: 1.5rem;
+      max-width: 18ch;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      font-size: 5rem;
+    }
+
+    @media (min-width: 640px) {
+      .contact-heading { font-size: 7.5rem; }
+    }
+
+    .contact-lead {
+      margin-top: 2rem;
+      max-width: 44ch;
+      font-size: 1.375rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .contact-email-wrap {
+      margin-top: 3rem;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      word-break: break-all;
+      color: var(--foreground);
+      transition: transform 340ms ease-out, color 340ms ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .contact-email {
+        gap: 1rem;
+        font-size: 5rem;
+        line-height: 0.95;
+      }
+    }
+
+    .contact-email:hover {
+      transform: translateX(14px);
+      color: var(--accent);
+    }
+
+    .contact-arrow {
+      color: var(--accent);
+    }
+
+    .footer-bar {
+      margin-top: var(--section);
+      border-top: 1px solid var(--line);
+      padding-block: 3rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .footer-bar { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .footer-col-left { grid-column: span 6 / span 6; }
+      .footer-col-mid { grid-column: span 3 / span 3; }
+      .footer-col-right {
+        grid-column: span 3 / span 3;
+        text-align: right;
+      }
+    }
+
+    .footer-signature {
+      font-family: var(--font-display);
+      font-size: 3.25rem;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+    }
+
+    .footer-tagline {
+      margin-top: 1rem;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--muted);
+      transition: color 260ms ease-out;
+    }
+
+    .social-link::before {
+      content: "";
+      display: inline-block;
+      height: 1px;
+      width: 0;
+      background: var(--accent);
+      margin-right: 0;
+      transition: width 300ms var(--ease-out-expo), margin-right 300ms var(--ease-out-expo);
+    }
+
+    .social-link:hover {
+      color: var(--foreground);
+    }
+
+    .social-link:hover::before {
+      width: 1.5rem;
+      margin-right: 0.75rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    /* LiquidImage */
+    .liquid-figure {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .liquid-figure.is-bare {
+      background: transparent;
+    }
+
+    .liquid-svg {
+      position: absolute;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .liquid-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .liquid-figure.is-bare .liquid-media {
+      object-position: center bottom;
+    }
+
+    .liquid-veil {
+      position: absolute;
+      inset: 0;
+      background: var(--background);
+      mix-blend-mode: color;
+      opacity: 0.88;
+      pointer-events: none;
+      transition: opacity 380ms ease-out;
+    }
+
+    .liquid-figure:hover .liquid-veil,
+    .venture-article:hover .liquid-veil {
+      opacity: 0;
+    }
+
+    .liquid-glow {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        transparent 30%,
+        color-mix(in srgb, var(--accent) 35%, transparent) 50%,
+        transparent 70%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 340ms ease-out;
+    }
+
+    .liquid-figure:hover .liquid-glow,
+    .venture-article:hover .liquid-glow {
+      opacity: 1;
+    }
+
+    .liquid-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        120% 120% at 50% 120%,
+        color-mix(in srgb, #08080a 70%, transparent),
+        transparent 60%
+      );
+      pointer-events: none;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .preloader {
+        display: none !important;
+      }
+      .marquee-track {
+        animation: none !important;
+      }
+      .reveal-line-inner,
+      .fade-up,
+      .hero-role-inner,
+      .hero-desc,
+      .hero-letter,
+      .hero-scroll-cue,
+      .venture-card-wrap,
+      .voice-word,
+      .voice-portrait-box {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1) Preloader -->
+  <div class="preloader" id="preloader" aria-live="polite">
+    <div class="preloader-bg"></div>
+    <div class="preloader-brand">Marcus Vane</div>
+    <div class="preloader-counter">
+      <span id="preloader-num">0</span><span class="pct">%</span>
+    </div>
+  </div>
+
+  <!-- 2) SiteNav -->
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#top" class="nav-logo" data-scroll-to="#top">
+        <span class="nav-monogram">MV</span>
+        <span class="nav-brand-name">Marcus Vane</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#story" class="nav-link" data-scroll-to="#story">Story</a></li>
+        <li><a href="#ventures" class="nav-link" data-scroll-to="#ventures">Ventures</a></li>
+        <li><a href="#impact" class="nav-link" data-scroll-to="#impact">Impact</a></li>
+        <li><a href="#voices" class="nav-link" data-scroll-to="#voices">Voices</a></li>
+        <li><a href="#contact" class="nav-link" data-scroll-to="#contact">Contact</a></li>
+      </ul>
+
+      <button
+        type="button"
+        class="nav-burger"
+        id="nav-burger"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="burger-bar"></span>
+        <span class="burger-bar"></span>
+        <span class="burger-bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <ul class="mobile-menu-list">
+      <li class="mobile-menu-item"><a href="#story" class="mobile-menu-link" data-scroll-to="#story">Story</a></li>
+      <li class="mobile-menu-item"><a href="#ventures" class="mobile-menu-link" data-scroll-to="#ventures">Ventures</a></li>
+      <li class="mobile-menu-item"><a href="#impact" class="mobile-menu-link" data-scroll-to="#impact">Impact</a></li>
+      <li class="mobile-menu-item"><a href="#voices" class="mobile-menu-link" data-scroll-to="#voices">Voices</a></li>
+      <li class="mobile-menu-item"><a href="#contact" class="mobile-menu-link" data-scroll-to="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- 3) Hero -->
+    <section id="top" class="hero">
+      <div class="hero-top">
+        <h2 class="hero-roles" id="hero-roles">
+          <span class="hero-role-line"><span class="hero-role-inner">Founder</span></span>
+          <span class="hero-role-line"><span class="hero-role-inner">Investor</span></span>
+          <span class="hero-role-line"><span class="hero-role-inner">Operator</span></span>
+          <span class="hero-role-line"><span class="hero-role-inner">Contrarian</span></span>
+        </h2>
+
+        <p class="hero-desc" id="hero-desc">
+          I start companies that shouldn't be possible — then make them inevitable. Four exits, one playbook: conviction before consensus.
+        </p>
+      </div>
+
+      <div class="hero-portrait-wrap">
+        <figure class="liquid-figure is-bare" role="img" aria-label="Marcus Vane portrait" data-liquid="30">
+          <svg class="liquid-svg" aria-hidden="true">
+            <filter id="liquid-hero">
+              <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1" />
+            </filter>
+          </svg>
+          <img
+            class="liquid-media"
+            style="filter: url(#liquid-hero);"
+            src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/hero/portrait.webp"
+            alt="Marcus Vane"
+          />
+        </figure>
+      </div>
+
+      <div class="hero-gradient-base" aria-hidden="true"></div>
+
+      <h1 class="hero-name" id="hero-name" aria-label="Marcus Vane">
+        <span class="hero-name-line" data-line="0">Marcus</span>
+        <span class="hero-name-line" data-line="1">Vane</span>
+      </h1>
+
+      <div class="hero-scroll-cue" id="hero-scroll-cue">
+        <span class="hero-scroll-rule" aria-hidden="true"></span>
+        <span>Scroll to enter</span>
+      </div>
+    </section>
+
+    <!-- 4) Marquee -->
+    <section class="marquee-section" aria-label="Operating principles">
+      <div class="marquee-track">
+        <!-- Pass 1 -->
+        <div class="marquee-item"><span class="marquee-word">Build Bold</span><span class="marquee-dot" aria-hidden="true"></span></div>
+        <div class="marquee-item"><span class="marquee-word">Scale Relentlessly</span><span class="marquee-dot" aria-hidden="true"></span></div>
+        <div class="marquee-item"><span class="marquee-word">Think In Decades</span><span class="marquee-dot" aria-hidden="true"></span></div>
+        <div class="marquee-item"><span class="marquee-word">Bet On People</span><span class="marquee-dot" aria-hidden="true"></span></div>
+        <div class="marquee-item"><span class="marquee-word">Ship The Future</span><span class="marquee-dot" aria-hidden="true"></span></div>
+        <!-- Pass 2 -->
+        <div class="marquee-item"><span class="marquee-word">Build Bold</span><span class="marquee-dot" aria-hidden="true"></span></div>
+        <div class="marquee-item"><span class="marquee-word">Scale Relentlessly</span><span class="marquee-dot" aria-hidden="true"></span></div>
+        <div class="marquee-item"><span class="marquee-word">Think In Decades</span><span class="marquee-dot" aria-hidden="true"></span></div>
+        <div class="marquee-item"><span class="marquee-word">Bet On People</span><span class="marquee-dot" aria-hidden="true"></span></div>
+        <div class="marquee-item"><span class="marquee-word">Ship The Future</span><span class="marquee-dot" aria-hidden="true"></span></div>
+      </div>
+    </section>
+
+    <!-- 5) Story -->
+    <section id="story" class="story-section">
+      <div class="story-grid">
+        <div class="story-left">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>The Story</span>
+          </div>
+
+          <h2 class="story-heading" data-reveal-lines>
+            Conviction is a competitive advantage.
+          </h2>
+
+          <p class="story-lead fade-up" data-io>
+            For twenty years I've backed the version of the future most people couldn't see yet. From a dorm-room prototype to companies serving a hundred million people, the through-line never changed: find the hard problem everyone avoids, assemble the team nobody else could, and out-stubborn the doubt.
+          </p>
+        </div>
+
+        <div class="story-right">
+          <ul class="principles-list">
+            <li class="principle-item fade-up" data-io data-delay="0">
+              <span class="principle-num">01</span>
+              <div>
+                <h3 class="principle-title">Move before it's obvious</h3>
+                <p class="principle-body">The best opportunities look like mistakes right up until they look inevitable. I commit while the room is still hesitating.</p>
+              </div>
+            </li>
+            <li class="principle-item fade-up" data-io data-delay="90">
+              <span class="principle-num">02</span>
+              <div>
+                <h3 class="principle-title">Hire founders, not employees</h3>
+                <p class="principle-body">I build teams of people who would start their own thing — then give them a reason not to. Ownership compounds faster than talent alone.</p>
+              </div>
+            </li>
+            <li class="principle-item fade-up" data-io data-delay="180">
+              <span class="principle-num">03</span>
+              <div>
+                <h3 class="principle-title">Distribution is the product</h3>
+                <p class="principle-body">Genius unshipped is a hobby. Every venture is engineered around how it reaches the people it was built for.</p>
+              </div>
+            </li>
+            <li class="principle-item fade-up" data-io data-delay="270">
+              <span class="principle-num">04</span>
+              <div>
+                <h3 class="principle-title">Play the long game loudly</h3>
+                <p class="principle-body">Patience and ambition are not opposites. I think in decades and act with urgency every single day.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) Ventures -->
+    <section id="ventures" class="ventures-section">
+      <div class="section-header-row">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Selected Ventures</span>
+          </div>
+          <h2 class="ventures-heading" data-reveal-lines>
+            The work that moved markets.
+          </h2>
+        </div>
+        <span class="section-count-label">04 / Companies</span>
+      </div>
+
+      <ul class="ventures-grid">
+        <li class="venture-card-wrap" data-io data-delay="0">
+          <article class="venture-article">
+            <figure class="liquid-figure venture-media" role="img" aria-label="Helix Robotics" data-liquid="28">
+              <svg class="liquid-svg" aria-hidden="true">
+                <filter id="liquid-v1">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1" />
+                </filter>
+              </svg>
+              <img
+                class="liquid-media"
+                style="filter: url(#liquid-v1);"
+                src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/ventures/venture-01.webp"
+                alt="Helix Robotics"
+                loading="lazy"
+              />
+              <div class="liquid-veil" aria-hidden="true"></div>
+              <div class="liquid-glow" aria-hidden="true"></div>
+              <div class="liquid-vignette" aria-hidden="true"></div>
+            </figure>
+
+            <div class="venture-meta-row">
+              <div>
+                <h3 class="venture-name">Helix Robotics</h3>
+                <p class="venture-blurb">Reinvented warehouse logistics with autonomous fleets now running in 40 countries.</p>
+              </div>
+              <div class="venture-right">
+                <div class="venture-year">2019</div>
+                <div class="venture-outcome">Acquired — $1.1B</div>
+              </div>
+            </div>
+            <div class="venture-category">Industrial Automation</div>
+          </article>
+        </li>
+
+        <li class="venture-card-wrap" data-io data-delay="120">
+          <article class="venture-article">
+            <figure class="liquid-figure venture-media" role="img" aria-label="Northwind Energy" data-liquid="28">
+              <svg class="liquid-svg" aria-hidden="true">
+                <filter id="liquid-v2">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1" />
+                </filter>
+              </svg>
+              <img
+                class="liquid-media"
+                style="filter: url(#liquid-v2);"
+                src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/ventures/venture-02.webp"
+                alt="Northwind Energy"
+                loading="lazy"
+              />
+              <div class="liquid-veil" aria-hidden="true"></div>
+              <div class="liquid-glow" aria-hidden="true"></div>
+              <div class="liquid-vignette" aria-hidden="true"></div>
+            </figure>
+
+            <div class="venture-meta-row">
+              <div>
+                <h3 class="venture-name">Northwind Energy</h3>
+                <p class="venture-blurb">Brought utility-scale storage to the grid years before the market believed it was viable.</p>
+              </div>
+              <div class="venture-right">
+                <div class="venture-year">2015</div>
+                <div class="venture-outcome">IPO — NYSE: NWND</div>
+              </div>
+            </div>
+            <div class="venture-category">Climate Infrastructure</div>
+          </article>
+        </li>
+
+        <li class="venture-card-wrap" data-io data-delay="0">
+          <article class="venture-article">
+            <figure class="liquid-figure venture-media" role="img" aria-label="Cadence Health" data-liquid="28">
+              <svg class="liquid-svg" aria-hidden="true">
+                <filter id="liquid-v3">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1" />
+                </filter>
+              </svg>
+              <img
+                class="liquid-media"
+                style="filter: url(#liquid-v3);"
+                src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/ventures/venture-03.webp"
+                alt="Cadence Health"
+                loading="lazy"
+              />
+              <div class="liquid-veil" aria-hidden="true"></div>
+              <div class="liquid-glow" aria-hidden="true"></div>
+              <div class="liquid-vignette" aria-hidden="true"></div>
+            </figure>
+
+            <div class="venture-meta-row">
+              <div>
+                <h3 class="venture-name">Cadence Health</h3>
+                <p class="venture-blurb">Put a clinician in every pocket and rewired how chronic care gets delivered.</p>
+              </div>
+              <div class="venture-right">
+                <div class="venture-year">2011</div>
+                <div class="venture-outcome">Acquired — $640M</div>
+              </div>
+            </div>
+            <div class="venture-category">Digital Medicine</div>
+          </article>
+        </li>
+
+        <li class="venture-card-wrap" data-io data-delay="120">
+          <article class="venture-article">
+            <figure class="liquid-figure venture-media" role="img" aria-label="Vane Capital" data-liquid="28">
+              <svg class="liquid-svg" aria-hidden="true">
+                <filter id="liquid-v4">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1" />
+                </filter>
+              </svg>
+              <img
+                class="liquid-media"
+                style="filter: url(#liquid-v4);"
+                src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/ventures/venture-04.webp"
+                alt="Vane Capital"
+                loading="lazy"
+              />
+              <div class="liquid-veil" aria-hidden="true"></div>
+              <div class="liquid-glow" aria-hidden="true"></div>
+              <div class="liquid-vignette" aria-hidden="true"></div>
+            </figure>
+
+            <div class="venture-meta-row">
+              <div>
+                <h3 class="venture-name">Vane Capital</h3>
+                <p class="venture-blurb">Backing the next generation of contrarian founders building hard, durable companies.</p>
+              </div>
+              <div class="venture-right">
+                <div class="venture-year">2008</div>
+                <div class="venture-outcome">Active — $900M AUM</div>
+              </div>
+            </div>
+            <div class="venture-category">Venture Investing</div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 7) Impact -->
+    <section id="impact" class="impact-section">
+      <div class="section-header-row">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>By The Numbers</span>
+          </div>
+          <h2 class="impact-heading" data-reveal-lines>
+            Two decades, measured.
+          </h2>
+        </div>
+      </div>
+
+      <dl class="impact-grid">
+        <div class="impact-cell fade-up" data-io data-delay="0">
+          <dd class="impact-figure">4</dd>
+          <dt class="impact-label">Companies founded &amp; exited</dt>
+        </div>
+        <div class="impact-cell fade-up" data-io data-delay="110">
+          <dd class="impact-figure">$3.2B</dd>
+          <dt class="impact-label">Enterprise value created</dt>
+        </div>
+        <div class="impact-cell fade-up" data-io data-delay="220">
+          <dd class="impact-figure">120M+</dd>
+          <dt class="impact-label">People served by his products</dt>
+        </div>
+        <div class="impact-cell fade-up" data-io data-delay="330">
+          <dd class="impact-figure">2,400</dd>
+          <dt class="impact-label">Jobs created across ventures</dt>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 8) Voices -->
+    <section id="voices" class="voices-section">
+      <div class="section-header-row">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Voices</span>
+          </div>
+          <h2 class="voices-heading" data-reveal-lines>
+            What they say.
+          </h2>
+        </div>
+      </div>
+
+      <div class="voices-grid">
+        <ul class="voices-selectors" id="voices-selectors">
+          <li class="voice-item">
+            <button type="button" class="voice-btn is-active" data-voice-idx="0">
+              <span class="voice-idx">01</span>
+              <span class="voice-meta">
+                <span class="voice-name" style="display:block;">Elena Cardoso</span>
+                <span class="voice-role" style="display:block;">Managing Partner, Meridian Ventures</span>
+              </span>
+              <span class="voice-rule" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li class="voice-item">
+            <button type="button" class="voice-btn" data-voice-idx="1">
+              <span class="voice-idx">02</span>
+              <span class="voice-meta">
+                <span class="voice-name" style="display:block;">David Okonkwo</span>
+                <span class="voice-role" style="display:block;">Founder &amp; CEO, Cadence Health</span>
+              </span>
+              <span class="voice-rule" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li class="voice-item">
+            <button type="button" class="voice-btn" data-voice-idx="2">
+              <span class="voice-idx">03</span>
+              <span class="voice-meta">
+                <span class="voice-name" style="display:block;">Priya Nandakumar</span>
+                <span class="voice-role" style="display:block;">CEO, Northwind Energy</span>
+              </span>
+              <span class="voice-rule" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="voices-featured">
+          <blockquote class="voice-quote-wrap">
+            <p class="voice-quote" id="voice-quote"></p>
+            <footer class="voice-footer" id="voice-footer">Elena Cardoso — Managing Partner, Meridian Ventures</footer>
+          </blockquote>
+
+          <div class="voice-portrait-box" data-io>
+            <figure class="liquid-figure voice-portrait-media" role="img" aria-label="Voice portrait" data-liquid="22">
+              <svg class="liquid-svg" aria-hidden="true">
+                <filter id="liquid-voice">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1" />
+                </filter>
+              </svg>
+              <img
+                id="voice-portrait-img"
+                class="liquid-media"
+                style="filter: url(#liquid-voice);"
+                src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/voices/voice-01.webp"
+                alt="Elena Cardoso"
+              />
+              <div class="liquid-veil" aria-hidden="true"></div>
+              <div class="liquid-glow" aria-hidden="true"></div>
+              <div class="liquid-vignette" aria-hidden="true"></div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9) ContactFooter -->
+    <footer id="contact" class="contact-footer">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Let's Build</span>
+      </div>
+
+      <h2 class="contact-heading" data-reveal-lines>
+        Have something the world says can't be done?
+      </h2>
+
+      <p class="contact-lead fade-up" data-io>
+        That's usually where I start. I read every message I'm sent.
+      </p>
+
+      <div class="contact-email-wrap">
+        <a href="mailto:hello@marcusvane.com" class="contact-email">
+          <span>hello@marcusvane.com</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="footer-bar">
+        <div class="footer-col-left">
+          <p class="footer-signature">Marcus Vane</p>
+          <p class="footer-tagline">Designed &amp; built with conviction.</p>
+        </div>
+
+        <nav class="footer-col-mid" aria-label="Social">
+          <ul class="social-list">
+            <li><a href="https://www.linkedin.com" target="_blank" rel="noreferrer noopener" class="social-link">LinkedIn</a></li>
+            <li><a href="https://x.com" target="_blank" rel="noreferrer noopener" class="social-link">X / Twitter</a></li>
+            <li><a href="https://substack.com" target="_blank" rel="noreferrer noopener" class="social-link">Substack</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col-right">
+          <p class="footer-copy">© 2026 Marcus Vane. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import Lenis from "lenis";
+
+    /* -------------------------------------------------------
+       1. Adaptive Rem Grid (> 1920px proportional scale-up)
+    ------------------------------------------------------- */
+    const FONT_BASE = 16, BASE_W = 1920, COEF = 0.6666;
+    function applyAdaptiveGrid() {
+      const w = window.innerWidth;
+      const reduction = ((BASE_W - w) / BASE_W) * 100 * COEF;
+      const size = FONT_BASE - (FONT_BASE * reduction) / 100;
+      if (size > FONT_BASE) {
+        document.documentElement.style.fontSize = size + "px";
+      } else {
+        document.documentElement.style.removeProperty("font-size");
+      }
+    }
+    applyAdaptiveGrid();
+    window.addEventListener("resize", applyAdaptiveGrid);
+
+    /* -------------------------------------------------------
+       2. Lenis Smooth Scroll
+    ------------------------------------------------------- */
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lenis = new Lenis({ smoothWheel: true });
+    window.lenis = lenis;
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Anchor smooth scroll
+    document.querySelectorAll("[data-scroll-to]").forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const targetSelector = anchor.getAttribute("data-scroll-to");
+        const targetEl = document.querySelector(targetSelector);
+        if (targetEl) {
+          e.preventDefault();
+          closeMobileMenu();
+          lenis.scrollTo(targetEl);
+        }
+      });
+    });
+
+    /* -------------------------------------------------------
+       3. Mobile Menu
+    ------------------------------------------------------- */
+    const burgerBtn = document.getElementById("nav-burger");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const mobileLinks = mobileMenu.querySelectorAll(".mobile-menu-link");
+
+    function openMobileMenu() {
+      burgerBtn.setAttribute("aria-expanded", "true");
+      mobileMenu.classList.add("is-open");
+      mobileMenu.setAttribute("aria-hidden", "false");
+      mobileLinks.forEach((link, i) => {
+        link.style.transitionDelay = `${120 + i * 55}ms`;
+      });
+      lenis.stop();
+    }
+
+    function closeMobileMenu() {
+      if (!mobileMenu.classList.contains("is-open")) return;
+      burgerBtn.setAttribute("aria-expanded", "false");
+      mobileMenu.classList.remove("is-open");
+      mobileMenu.setAttribute("aria-hidden", "true");
+      mobileLinks.forEach((link) => {
+        link.style.transitionDelay = "0ms";
+      });
+      lenis.start();
+    }
+
+    burgerBtn.addEventListener("click", () => {
+      const expanded = burgerBtn.getAttribute("aria-expanded") === "true";
+      if (expanded) closeMobileMenu();
+      else openMobileMenu();
+    });
+
+    /* -------------------------------------------------------
+       4. Hero Letter-by-Letter Split & Preloader Sequencing
+    ------------------------------------------------------- */
+    const heroNameLines = document.querySelectorAll("#hero-name .hero-name-line");
+    heroNameLines.forEach((lineEl, lineIdx) => {
+      const text = lineEl.textContent.trim();
+      lineEl.textContent = "";
+      [...text].forEach((char, charIdx) => {
+        const span = document.createElement("span");
+        span.className = "hero-letter";
+        span.textContent = char;
+        span.dataset.delay = String(2500 + lineIdx * 240 + charIdx * 52);
+        lineEl.appendChild(span);
+      });
+    });
+
+    function triggerHeroReveal() {
+      // Name letters
+      document.querySelectorAll(".hero-letter").forEach((el) => {
+        const delay = Number(el.dataset.delay || 0);
+        setTimeout(() => el.classList.add("is-visible"), delay);
+      });
+
+      // Roles
+      document.querySelectorAll("#hero-roles .hero-role-inner").forEach((el, i) => {
+        setTimeout(() => el.classList.add("is-visible"), 2700 + i * 80);
+      });
+
+      // Description
+      setTimeout(() => {
+        document.getElementById("hero-desc").classList.add("is-visible");
+      }, 2900);
+
+      // Scroll cue
+      setTimeout(() => {
+        document.getElementById("hero-scroll-cue").classList.add("is-visible");
+      }, 3400);
+    }
+
+    // Preloader
+    const preloader = document.getElementById("preloader");
+    const preloaderNum = document.getElementById("preloader-num");
+
+    if (prefersReducedMotion) {
+      preloader.style.display = "none";
+      lenis.start();
+    } else {
+      lenis.stop();
+      window.scrollTo(0, 0);
+
+      const startTime = performance.now();
+      const countDuration = 2000;
+
+      function tickPreloader(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / countDuration, 1);
+        preloaderNum.textContent = String(Math.round(progress * 100));
+
+        if (progress < 1) {
+          requestAnimationFrame(tickPreloader);
+        } else {
+          // Fade out labels (~300ms), wait 200ms, then wipe up
+          preloader.classList.add("is-fading");
+          setTimeout(() => {
+            preloader.classList.add("is-wiped");
+            preloader.setAttribute("aria-hidden", "true");
+            setTimeout(() => {
+              lenis.start();
+            }, 650);
+          }, 500);
+        }
+      }
+      requestAnimationFrame(tickPreloader);
+      triggerHeroReveal();
+    }
+
+    /* -------------------------------------------------------
+       5. Section Heading Line-by-Line Reveal & Scroll Observer
+    ------------------------------------------------------- */
+    document.querySelectorAll("[data-reveal-lines]").forEach((heading) => {
+      const text = heading.textContent.trim();
+      heading.textContent = "";
+      const wrap = document.createElement("span");
+      wrap.className = "reveal-line-wrap";
+      const inner = document.createElement("span");
+      inner.className = "reveal-line-inner";
+      inner.textContent = text;
+      wrap.appendChild(inner);
+      heading.appendChild(wrap);
+      heading.setAttribute("data-io", "");
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const delay = Number(el.getAttribute("data-delay") || 0);
+          if (delay > 0) {
+            el.style.transitionDelay = `${delay}ms`;
+          }
+          el.classList.add("in-view");
+          io.unobserve(el);
+        });
+      },
+      { threshold: 0 }
+    );
+
+    document.querySelectorAll("[data-io]").forEach((el) => io.observe(el));
+
+    /* -------------------------------------------------------
+       6. Voices Interactive Testimonials + Word-by-Word Reveal
+    ------------------------------------------------------- */
+    const VOICES = [
+      {
+        quote: "Marcus saw the market three years before the rest of us. Betting alongside him changed the trajectory of my entire career.",
+        name: "Elena Cardoso",
+        role: "Managing Partner, Meridian Ventures",
+        image: "https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/voices/voice-01.webp"
+      },
+      {
+        quote: "He doesn't just write checks — he gets in the trenches at 6am and refuses to leave until the impossible part is solved.",
+        name: "David Okonkwo",
+        role: "Founder & CEO, Cadence Health",
+        image: "https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/voices/voice-02.webp"
+      },
+      {
+        quote: "The most demanding mentor I've ever had, and the only reason our company survived its first winter. Relentless, generous, right.",
+        name: "Priya Nandakumar",
+        role: "CEO, Northwind Energy",
+        image: "https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/voices/voice-03.webp"
+      }
+    ];
+
+    const voiceQuoteEl = document.getElementById("voice-quote");
+    const voiceFooterEl = document.getElementById("voice-footer");
+    const voicePortraitImg = document.getElementById("voice-portrait-img");
+    const voiceBtns = document.querySelectorAll(".voice-btn");
+
+    let activeVoiceIdx = 0;
+
+    function renderVoice(idx, animate = true) {
+      const v = VOICES[idx];
+      voiceFooterEl.textContent = `${v.name} — ${v.role}`;
+      voicePortraitImg.src = v.image;
+      voicePortraitImg.alt = v.name;
+
+      const words = `“${v.quote}”`.split(" ");
+      voiceQuoteEl.innerHTML = "";
+      words.forEach((word, i) => {
+        const wrap = document.createElement("span");
+        wrap.className = "voice-word-wrap";
+        const inner = document.createElement("span");
+        inner.className = "voice-word";
+        inner.textContent = word;
+        if (!animate || prefersReducedMotion) {
+          inner.classList.add("is-visible");
+        } else {
+          inner.style.transitionDelay = `${i * 22}ms`;
+        }
+        wrap.appendChild(inner);
+        voiceQuoteEl.appendChild(wrap);
+        if (i < words.length - 1) {
+          voiceQuoteEl.appendChild(document.createTextNode(" "));
+        }
+      });
+
+      if (animate && !prefersReducedMotion) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            voiceQuoteEl.querySelectorAll(".voice-word").forEach((w) => {
+              w.classList.add("is-visible");
+            });
+          });
+        });
+      }
+    }
+
+    function setActiveVoice(idx) {
+      if (idx === activeVoiceIdx && voiceQuoteEl.children.length > 0) return;
+      activeVoiceIdx = idx;
+      voiceBtns.forEach((btn, i) => {
+        btn.classList.toggle("is-active", i === idx);
+      });
+      renderVoice(idx, true);
+    }
+
+    voiceBtns.forEach((btn) => {
+      const idx = Number(btn.dataset.voiceIdx);
+      btn.addEventListener("click", () => setActiveVoice(idx));
+      btn.addEventListener("mouseenter", () => setActiveVoice(idx));
+      btn.addEventListener("focus", () => setActiveVoice(idx));
+    });
+
+    // Initial render
+    renderVoice(0, false);
+
+    /* -------------------------------------------------------
+       7. LiquidImage Imperative SVG Filter Spring (Desktop > 768px)
+    ------------------------------------------------------- */
+    const isDesktopPointer = () => window.innerWidth > 768 && !prefersReducedMotion;
+
+    document.querySelectorAll(".liquid-figure").forEach((fig) => {
+      const targetScale = Number(fig.dataset.liquid || 28);
+      const turb = fig.querySelector("feTurbulence");
+      const disp = fig.querySelector("feDisplacementMap");
+      if (!turb || !disp) return;
+
+      let currentScale = 1;
+      let velocityScale = 0;
+      let targetS = 1;
+
+      let currentFreq = 0.009;
+      let velocityFreq = 0;
+      let targetF = 0.009;
+
+      let rafId = null;
+      const tension = 140;
+      const friction = 13;
+
+      function step() {
+        const dt = 0.016;
+        // Spring physics for scale
+        const forceS = -tension * (currentScale - targetS) - friction * velocityScale;
+        velocityScale += forceS * dt;
+        currentScale += velocityScale * dt;
+
+        // Spring physics for baseFrequency
+        const forceF = -tension * (currentFreq - targetF) - friction * velocityFreq;
+        velocityFreq += forceF * dt;
+        currentFreq += velocityFreq * dt;
+
+        disp.setAttribute("scale", currentScale.toFixed(2));
+        turb.setAttribute("baseFrequency", Math.max(0.001, currentFreq).toFixed(4));
+
+        const settled =
+          Math.abs(currentScale - targetS) < 0.05 &&
+          Math.abs(velocityScale) < 0.05 &&
+          Math.abs(currentFreq - targetF) < 0.0002;
+
+        if (!settled) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          disp.setAttribute("scale", String(targetS));
+          turb.setAttribute("baseFrequency", String(targetF));
+          rafId = null;
+        }
+      }
+
+      function animateTo(s, f) {
+        if (!isDesktopPointer()) return;
+        targetS = s;
+        targetF = f;
+        if (!rafId) rafId = requestAnimationFrame(step);
+      }
+
+      const hoverTarget = fig.closest(".venture-article") || fig;
+      hoverTarget.addEventListener("mouseenter", () => animateTo(targetScale, 0.022));
+      hoverTarget.addEventListener("mouseleave", () => animateTo(1, 0.009));
+    });
+  </script>
+</body>
+</html>
