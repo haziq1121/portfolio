@@ -855,6 +855,23 @@
       color: var(--muted);
     }
 
+    .venture-details { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+    .venture-details summary {
+      padding: 1rem 0;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--foreground);
+    }
+    .venture-details summary:hover { color: var(--accent); }
+    .venture-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .venture-details-body { color: #a9a79f; font-size: 1rem; line-height: 1.6; }
+    .venture-details-body h4 { margin: 1rem 0 0.375rem; color: var(--foreground); font-size: 1rem; font-weight: 600; }
+    .venture-details-body ul { list-style: disc; padding-left: 1.25rem; }
+    .venture-details-body li + li { margin-top: 0.375rem; }
+    .venture-details-body figure { margin: 1.5rem 0; }
+    .venture-details-body img { display: block; width: 100%; height: auto; border-radius: 0.125rem; }
+    .venture-details-body figcaption { margin-top: 0.5rem; font-size: 0.875rem; }
+
     /* 7) Impact */
     .impact-section {
       padding: var(--section) var(--gutter);
@@ -1546,8 +1563,8 @@
               <img
                 class="liquid-media"
                 style="filter: url(#liquid-v1);"
-                src="images/bakery.svg"
-                alt="Nut & Hazel Bakery"
+                src="images/bakery-products.webp"
+                alt="Product catalogue page of the Nut &amp; Hazel Bakery web application"
                 loading="lazy"
               />
               <div class="liquid-veil" aria-hidden="true"></div>
@@ -1561,11 +1578,34 @@
                 <p class="venture-blurb">Final year project. Order and inventory management for a bakery, with sales forecasting using linear regression.</p>
               </div>
               <div class="venture-right">
-                <div class="venture-year">2025</div>
+                <div class="venture-year">2026</div>
                 <div class="venture-outcome">Laravel · MySQL</div>
               </div>
             </div>
             <div class="venture-category">Information System</div>
+            <details class="venture-details">
+              <summary>View project details</summary>
+              <div class="venture-details-body">
+                <h4>What it does</h4>
+                <p>Customers browse products, place orders, upload payment receipts and track their orders. Staff verify payments and manage orders, products, recipes and ingredient stock.</p>
+                <h4>How it works</h4>
+                <ul>
+                  <li>Each product is linked to a recipe, so the ingredients needed for an order can be calculated.</li>
+                  <li>Stock is checked and deducted when staff approve an order, and every deduction is logged.</li>
+                  <li>Deductions run inside a database transaction, so a failed update is rolled back.</li>
+                  <li>Linear regression on the last 30 days of sales projects product demand for the next 7 days.</li>
+                </ul>
+                <figure>
+                  <img src="images/bakery-recipes.webp" width="1264" height="790" alt="Staff recipe manager linking products to ingredients" loading="lazy" />
+                  <figcaption>Recipe manager (staff)</figcaption>
+                </figure>
+                <figure>
+                  <img src="images/bakery-orders.webp" width="1234" height="790" alt="Customer order history with order status and receipt links" loading="lazy" />
+                  <figcaption>Order history (customer)</figcaption>
+                </figure>
+                <p>Screenshots use sample data.</p>
+              </div>
+            </details>
           </article>
         </li>
 
