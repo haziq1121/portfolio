@@ -862,6 +862,8 @@
     .venture-details-body figure { margin: 1.5rem 0; }
     .venture-details-body img { display: block; width: 100%; height: auto; border-radius: 0.125rem; }
     .venture-details-body figcaption { margin-top: 0.5rem; font-size: 0.875rem; }
+    .venture-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; margin: 1.5rem 0; }
+    .venture-phones figure { margin: 0; }
 
     /* 7) Impact */
     .impact-section {
@@ -1689,15 +1691,25 @@
                 <ul>
                   <li>Group project. I was responsible for the user interface.</li>
                 </ul>
-                <figure>
-                  <img src="images/smazh-cart.webp" width="1280" height="844" alt="Smazh shopping cart page with order summary" loading="lazy" />
-                  <figcaption>Shopping cart design</figcaption>
-                </figure>
-                <figure>
-                  <img src="images/smazh-hist.webp" width="1280" height="676" alt="Smazh order history page" loading="lazy" />
-                  <figcaption>Order history design</figcaption>
-                </figure>
-                <p>Screenshots show the page designs with sample data.</p>
+                <div class="venture-phones">
+                  <figure>
+                    <img src="images/smazh-phone-catalog.webp" width="750" height="1520" alt="Smazh product catalogue on a phone" loading="lazy" />
+                    <figcaption>Catalogue</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="images/smazh-phone-product.webp" width="750" height="1520" alt="Smazh product page with size and quantity options on a phone" loading="lazy" />
+                    <figcaption>Product</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="images/smazh-phone-cart.webp" width="750" height="1520" alt="Smazh shopping cart on a phone" loading="lazy" />
+                    <figcaption>Cart</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="images/smazh-phone-orders.webp" width="750" height="1520" alt="Smazh order history on a phone" loading="lazy" />
+                    <figcaption>Order history</figcaption>
+                  </figure>
+                </div>
+                <p>Phone layout, shown with sample data.</p>
               </div>
             </details>
           </article>
