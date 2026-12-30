@@ -1626,8 +1626,8 @@
               <img
                 class="liquid-media"
                 style="filter: url(#liquid-v2);"
-                src="images/door.svg"
-                alt="Smart Door Alert"
+                src="images/door-model.webp"
+                alt="Smart Door Alert shop model with its LCD screen showing an intruder warning"
                 loading="lazy"
               />
               <div class="liquid-veil" aria-hidden="true"></div>
@@ -1638,7 +1638,7 @@
             <div class="venture-meta-row">
               <div>
                 <h3 class="venture-name">Smart Door Alert</h3>
-                <p class="venture-blurb">IoT door system that opens and closes based on sensor input, with phone control and alerts through the Blynk app.</p>
+                <p class="venture-blurb">IoT door system for small shops. It detects movement at the entrance, sends an alert to the owner's phone and lets them unlock the door remotely.</p>
               </div>
               <div class="venture-right">
                 <div class="venture-outcome">ESP32 · Arduino</div>
@@ -1649,16 +1649,24 @@
               <summary>View project details</summary>
               <div class="venture-details-body">
                 <h4>About the project</h4>
-                <p>A smart door built on an ESP32 with motion and magnetic door sensors.</p>
+                <p>A working shop model built on an ESP32 with a motion sensor, servo motor, buzzer, push button and LCD screen.</p>
                 <ul>
-                  <li>The door opens and closes based on sensor input.</li>
-                  <li>It can also be controlled from a phone through the Blynk app, which receives the alerts.</li>
-                  <li>At night, a sound plays when someone walks past.</li>
+                  <li>When the sensor detects movement, the buzzer sounds, the LCD shows a warning and an alert is sent to the Blynk app.</li>
+                  <li>The door can be unlocked with the push button or from a phone through Blynk.</li>
+                  <li>It locks itself again after 5 seconds, and the LCD shows the current status.</li>
                 </ul>
+                <figure>
+                  <img src="images/door-wiring.webp" width="1024" height="768" alt="ESP32 on a breadboard wired to a motion sensor, servo motor, LCD screen, push button and buzzer" loading="lazy" />
+                  <figcaption>Testing the circuit. The LCD shows an intruder warning in Malay.</figcaption>
+                </figure>
                 <h4>My role</h4>
                 <ul>
-                  <li>Group project. I assembled the hardware myself, including the ESP32 and both sensors.</li>
+                  <li>Group project. I assembled the hardware myself.</li>
                 </ul>
+                <figure>
+                  <img src="images/door-demo.webp" width="924" height="693" alt="Haziq Muzammil standing beside the finished Smart Door Alert model" loading="lazy" />
+                  <figcaption>With the finished model on presentation day</figcaption>
+                </figure>
               </div>
             </details>
           </article>
